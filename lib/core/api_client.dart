@@ -105,7 +105,11 @@ class ApiClient {
         if (cookie.expires?.isBefore(DateTime.now()) ?? false) continue;
         request.cookies.add(cookie);
       }
-      if (body != null) request.write(jsonEncode(body));
+      if (body != null) {
+        final payload = utf8.encode(jsonEncode(body));
+        request.contentLength = payload.length;
+        request.add(payload);
+      }
       final response = await request.close().timeout(
         const Duration(seconds: 30),
       );
