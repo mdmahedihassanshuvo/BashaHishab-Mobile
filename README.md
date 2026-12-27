@@ -100,3 +100,9 @@ All financial totals, prorated rent/utilities, meal costs and balance allocation
 ## Maintenance
 
 Update each feature under `lib/features/`, share common widgets, and add API regression tests when the server contract changes. Keep the original web repository separate.
+
+## Verification and Android preview
+
+- Original Django backend checked against an isolated SQLite database: 35 automated tests passed.
+- Native Dart client connected to that same Django API: 21 integration checks passed for three role tiers, CSRF/cookie/JWT lifecycle, first-login password, resident isolation, ledgers and exact monthly calculation.
+- Android preview workflow runs source analysis and Flutter tests before producing a debug-signed APK under GitHub Actions artifacts. The APK is for testing, not Play Store release.

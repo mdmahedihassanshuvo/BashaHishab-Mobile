@@ -52,7 +52,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
       houses,
       records(results[0]).where((r) => r['house'] == id).toList(),
       records(results[1]),
-      resource == 'meals' ? object(results[2]) : {},
+      resource == 'meals' ? object(results[2]) : <String, dynamic>{},
     );
   }
 
