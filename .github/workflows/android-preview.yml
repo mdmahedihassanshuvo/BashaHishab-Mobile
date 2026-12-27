@@ -10,7 +10,7 @@ on:
       - 'android/**'
       - '.github/workflows/android-preview.yml'
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: android-preview-${{ github.ref }}
   cancel-in-progress: true
@@ -45,3 +45,12 @@ jobs:
           path: build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish private preview release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-debug.apk "$RUNNER_TEMP/BashaHishab.apk"
+          gh release view android-preview >/dev/null 2>&1 || gh release create android-preview --target "$GITHUB_SHA" --title "BashaHishab Android Preview" --notes "Debug-signed Android preview from this private repository. Not a Play Store release." --prerelease
+          gh release upload android-preview "$RUNNER_TEMP/BashaHishab.apk" --clobber
+          gh release view android-preview --json assets,url

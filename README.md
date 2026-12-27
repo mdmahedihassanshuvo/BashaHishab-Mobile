@@ -1,5 +1,9 @@
 # BashaHishab Mobile
 
+[![Download Android APK](https://img.shields.io/badge/Download-Android%20APK-087E78?style=for-the-badge&logo=android&logoColor=white)](https://github.com/mdmahedihassanshuvo/BashaHishab-Mobile/releases/download/android-preview/BashaHishab.apk)
+
+**Android preview:** the link becomes available when the first successful release build finishes. Sign in to GitHub with access to this private repository, download the APK on Android, open it, and allow installation from that source if prompted. This is a test-signed preview, not a Play Store release.
+
 Native Flutter/Dart companion to [BashaHishab](https://github.com/mdmahedihassanshuvo/BashaHishab). The original React/Django repo is unchanged. The app shares the existing cloud database through the Django REST API, not a new backend or a WebView.
 
 ## Features and role matrix
