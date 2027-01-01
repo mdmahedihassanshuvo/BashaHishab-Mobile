@@ -23,7 +23,7 @@ class _AuthScreenState extends State<AuthScreen> {
       otp = TextEditingController(),
       confirm = TextEditingController();
   final form = GlobalKey<FormState>();
-  bool busy = false, hide = true;
+  bool busy = false, hide = true, rememberMe = false;
   String? error;
   @override
   void dispose() {
@@ -52,7 +52,11 @@ class _AuthScreenState extends State<AuthScreen> {
     try {
       switch (mode) {
         case AuthMode.login:
-          final a = await widget.service.login(phone.text, password.text);
+          final a = await widget.service.login(
+            phone.text,
+            password.text,
+            rememberMe: rememberMe,
+          );
           if (mounted) widget.onLogin(a);
           break;
         case AuthMode.register:
@@ -193,6 +197,21 @@ class _AuthScreenState extends State<AuthScreen> {
                         password,
                         mode == AuthMode.login ? 'Password' : 'New password',
                         secret: true,
+                      ),
+                    if (mode == AuthMode.login)
+                      CheckboxListTile(
+                        title: const Text('Remember me'),
+                        subtitle: const Text(
+                          'Keep me signed in on this device',
+                        ),
+                        value: rememberMe,
+                        onChanged: busy
+                            ? null
+                            : (value) =>
+                                  setState(() => rememberMe = value ?? false),
+                        controlAffinity: ListTileControlAffinity.leading,
+                        contentPadding: EdgeInsets.zero,
+                        dense: true,
                       ),
                     if (mode == AuthMode.register ||
                         mode == AuthMode.resetConfirm)
