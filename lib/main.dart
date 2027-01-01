@@ -26,6 +26,7 @@ class _BashaHishabAppState extends State<BashaHishabApp> {
   late final ApiClient api;
   late final AuthService auth;
   late final HouseholdService household;
+  final messengerKey = GlobalKey<ScaffoldMessengerState>();
   Account? account;
   bool loading = true;
   Object? startupError;
@@ -59,8 +60,18 @@ class _BashaHishabAppState extends State<BashaHishabApp> {
   }
 
   Future<void> logout() async {
-    await auth.logout();
-    if (mounted) setState(() => account = null);
+    final revoked = await auth.logout();
+    if (!mounted) return;
+    setState(() => account = null);
+    if (!revoked) {
+      messengerKey.currentState?.showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Signed out on this device. Server revocation could not be confirmed.',
+          ),
+        ),
+      );
+    }
   }
 
   @override
@@ -93,6 +104,7 @@ class _BashaHishabAppState extends State<BashaHishabApp> {
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'BashaHishab',
+    scaffoldMessengerKey: messengerKey,
     debugShowCheckedModeBanner: false,
     theme: theme(Brightness.light),
     darkTheme: theme(Brightness.dark),
