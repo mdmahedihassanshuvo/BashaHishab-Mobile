@@ -1,7 +1,7 @@
 name: bashahishab_mobile
 description: Native household management app for the existing BashaHishab API.
 publish_to: none
-version: 1.0.1+2
+version: 1.0.2+3
 environment:
   sdk: '>=3.8.0 <4.0.0'
 dependencies:
@@ -17,4 +17,5 @@ dev_dependencies:
   flutter_lints: ^5.0.0
 flutter:
   uses-material-design: true
+
 
