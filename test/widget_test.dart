@@ -38,9 +38,23 @@ void main() {
     );
     expect(find.text('Sign in'), findsOneWidget);
     expect(find.text('Forgot password?'), findsOneWidget);
+    expect(find.text('Remember me'), findsOneWidget);
+    expect(
+      tester.widget<CheckboxListTile>(find.byType(CheckboxListTile)).value,
+      isFalse,
+    );
+    await tester.ensureVisible(find.text('Remember me'));
+    await tester.tap(find.text('Remember me'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<CheckboxListTile>(find.byType(CheckboxListTile)).value,
+      isTrue,
+    );
+    await tester.ensureVisible(find.text('Create an account'));
     await tester.tap(find.text('Create an account'));
     await tester.pumpAndSettle();
     expect(find.text('Full name'), findsOneWidget);
+    expect(find.text('Remember me'), findsNothing);
     expect(tester.takeException(), isNull);
   });
   testWidgets('required password screen prevents navigation to dashboard', (
