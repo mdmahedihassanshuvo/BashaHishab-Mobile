@@ -42,10 +42,19 @@ class AuthService {
     }
   }
 
-  Future<Account> login(String phone, String password) async {
+  Future<Account> login(
+    String phone,
+    String password, {
+    bool rememberMe = false,
+  }) async {
+    // Clear any old persisted session before starting a new sign-in.
+    // The password is never written to storage.
+    await store.delete();
     final account = await api.login(phone.trim(), password);
     final refresh = api.savedRefresh;
-    if (refresh != null) await store.write(refresh);
+    if (rememberMe && refresh != null) {
+      await store.write(refresh);
+    }
     return account;
   }
 
