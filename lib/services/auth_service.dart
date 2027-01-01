@@ -83,8 +83,17 @@ class AuthService {
     return api.refresh();
   }
 
-  Future<void> logout() async {
-    await api.logout();
+  /// Clears this device's session even if the network cannot revoke it.
+  /// Returns false if server-side logout could not be confirmed.
+  Future<bool> logout() async {
     await store.delete();
+    try {
+      await api.logout();
+      return true;
+    } on ApiException {
+      return false;
+    } finally {
+      api.clear();
+    }
   }
 }
