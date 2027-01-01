@@ -36,6 +36,13 @@ jobs:
         run: flutter analyze --no-fatal-infos
       - name: Run tests
         run: flutter test
+      - name: Upload Bengali PDF QA fixtures
+        uses: actions/upload-artifact@v4
+        with:
+          name: BashaHishab-Bangla-PDF-QA
+          path: build/report-fixtures/*.pdf
+          if-no-files-found: error
+          retention-days: 7
       - name: Build installable preview
         run: flutter build apk --debug
       - name: Upload Android package

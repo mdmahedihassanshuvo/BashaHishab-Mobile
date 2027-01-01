@@ -101,6 +101,10 @@ All financial totals, prorated rent/utilities, meal costs and balance allocation
 - Actual email delivery and resident account provisioning require the existing backend settings to be configured; the app uses existing endpoints and surfaces their errors.
 - Android release signing and iOS signing are owned by the repository owner. Never commit signing credentials.
 
+## Bengali PDF reports
+
+The Android report builder uses the bundled Noto Sans Bengali font (SIL Open Font License) and Flutter text shaping for Bengali-containing strings, including conjuncts, Bengali numerals, and mixed Bengali/Latin resident names. Bengali text is embedded as print-resolution image cells to avoid malformed glyphs in the PDF engine. Other cells remain selectable text; shaped Bengali cells are visual rather than searchable/selectable. Wide meal sheets repeat the date column across column groups. See the font license in `assets/fonts/OFL.txt`.
+
 ## Maintenance
 
 Update each feature under `lib/features/`, share common widgets, and add API regression tests when the server contract changes. Keep the original web repository separate.
@@ -110,4 +114,5 @@ Update each feature under `lib/features/`, share common widgets, and add API reg
 - Original Django backend checked against an isolated SQLite database: 35 automated tests passed.
 - Native Dart client connected to that same Django API: 21 integration checks passed for three role tiers, CSRF/cookie/JWT lifecycle, first-login password, resident isolation, ledgers and exact monthly calculation.
 - Android preview workflow runs source analysis and Flutter tests before producing a debug-signed APK under GitHub Actions artifacts. The APK is for testing, not Play Store release.
+
 
