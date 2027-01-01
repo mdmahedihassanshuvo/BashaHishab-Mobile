@@ -94,7 +94,7 @@ All financial totals, prorated rent/utilities, meal costs and balance allocation
 
 ## Security and deployment
 
-- Access tokens are memory-only. When **Remember me** is checked on sign-in, the refresh value is stored in OS secure storage and restored while valid; otherwise the session stays in memory only. Passwords are not saved by the app. Signing out clears the saved session.
+- Access tokens are memory-only. When **Remember me** is checked on sign-in, the refresh value is stored in OS secure storage and restored while valid; otherwise the session stays in memory only. Passwords are not saved by the app. Signing out clears the saved and in-memory session even if offline; the app reports if server-side token revocation could not be confirmed.
 - CSRF bootstrap + header/cookie with login, refresh, logout; bearer authorization on protected resources.
 - HTTPS and certificate validation in production; restricted local HTTP for development.
 - Only use authenticated accounts for production. Tests create fixture records on a disposable SQLite copy, not the live household.
@@ -110,3 +110,4 @@ Update each feature under `lib/features/`, share common widgets, and add API reg
 - Original Django backend checked against an isolated SQLite database: 35 automated tests passed.
 - Native Dart client connected to that same Django API: 21 integration checks passed for three role tiers, CSRF/cookie/JWT lifecycle, first-login password, resident isolation, ledgers and exact monthly calculation.
 - Android preview workflow runs source analysis and Flutter tests before producing a debug-signed APK under GitHub Actions artifacts. The APK is for testing, not Play Store release.
+
