@@ -2,7 +2,7 @@
 
 [![Download Android APK](https://img.shields.io/badge/Download-Android%20APK-087E78?style=for-the-badge&logo=android&logoColor=white)](https://github.com/mdmahedihassanshuvo/BashaHishab-Mobile/releases/download/android-preview/BashaHishab.apk)
 
-**Android Preview 1.0.0 — ready to install (156 MB).** The APK is published in this private GitHub release. Sign in to GitHub with access to this private repository, download the APK on Android, open it, and allow installation from that source if prompted. This is a debug-signed preview, not a Play Store release. Flutter analysis and tests passed; the APK SHA-256 digest is `b11ee63e6b899312982ecdc29c9daec40b88a21491effd84d0f4949038b7d241`.
+**Android preview download.** The release link above points to the latest successful Android preview build. Sign in to GitHub with access to this private repository, download the APK on Android, open it, and allow installation from that source if prompted. This is a debug-signed preview, not a Play Store release. If Android reports a signing mismatch when upgrading, uninstall the previous preview before installing the new APK; your cloud account data remains on the server.
 
 Native Flutter/Dart companion to [BashaHishab](https://github.com/mdmahedihassanshuvo/BashaHishab). The original React/Django repo is unchanged. The app shares the existing cloud database through the Django REST API, not a new backend or a WebView.
 
@@ -94,7 +94,7 @@ All financial totals, prorated rent/utilities, meal costs and balance allocation
 
 ## Security and deployment
 
-- Access tokens are memory-only. The refresh value is stored in OS secure storage, not preferences or source.
+- Access tokens are memory-only. When **Remember me** is checked on sign-in, the refresh value is stored in OS secure storage and restored while valid; otherwise the session stays in memory only. Passwords are not saved by the app. Signing out clears the saved session.
 - CSRF bootstrap + header/cookie with login, refresh, logout; bearer authorization on protected resources.
 - HTTPS and certificate validation in production; restricted local HTTP for development.
 - Only use authenticated accounts for production. Tests create fixture records on a disposable SQLite copy, not the live household.
